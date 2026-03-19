@@ -1,0 +1,18 @@
+{
+  "name": "your-pets-clinic-hubspot-theme",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "upload": "hs cms upload --account=HS_CMS cindy-pets-clinic-theme cindy-pets-clinic-theme",
+    "watch": "hs cms watch --account=HS_CMS --initial-upload cindy-pets-clinic-theme cindy-pets-clinic-theme",
+    "preview": "hs cms theme preview cindy-pets-clinic-theme cindy-pets-clinic-theme"
+    }
+}
