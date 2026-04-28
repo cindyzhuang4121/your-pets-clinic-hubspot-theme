@@ -1,0 +1,71 @@
+<div class="carousel-banner-wrapper"
+  data-autoplay="{{ module.autoplay }}"
+  data-speed="{{ module.autoplay_speed }}"
+  data-dots="{{ module.show_dots }}"
+  data-arrows="{{ module.show_arrows }}">
+
+  {% for slide in module.slides %}
+  <section class="carousel-banner min-height--{{ module.style_fields.min_height }} text--{{ module.style_fields.text_alignment }}">
+    {% if slide.slide_image.src %}
+      <img src="{{ slide.slide_image.src }}" alt="{{ slide.slide_image.alt }}" class="carousel-banner__bg">
+    {% endif %}
+    <div class="carousel-banner__overlay" style="opacity: {{ module.style_fields.overlay_opacity / 100 }}"></div>
+    <div class="carousel-banner__content">
+      {% if slide.slide_badge %}<span class="carousel-banner__badge">{{ slide.slide_badge }}</span>{% endif %}
+      {% if slide.slide_headline %}<div class="carousel-banner__headline">{{ slide.slide_headline }}</div>{% endif %}
+      {% if slide.slide_subtext %}<p class="carousel-banner__subtext">{{ slide.slide_subtext }}</p>{% endif %}
+      {% if slide.slide_cta_text %}
+        <a href="{{ slide.slide_cta_url.url.href }}" class="carousel-banner__cta">{{ slide.slide_cta_text }}</a>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  {% if module.show_dots %}
+  <div class="carousel-banner__dots">
+    {% for slide in module.slides %}
+    <button class="carousel-banner__dot {% if loop.index == 1 %}active{% endif %}" data-index="{{ loop.index0 }}" aria-label="Slide {{ loop.index }}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if module.show_arrows %}
+  <button class="carousel-banner__arrow carousel-banner__arrow--prev" aria-label="Previous slide">&#8249;</button>
+  <button class="carousel-banner__arrow carousel-banner__arrow--next" aria-label="Next slide">&#8250;</button>
+  {% endif %}
+</div>
+
+<script>
+(function() {
+  var wrapper = document.querySelector('.carousel-banner-wrapper');
+  if (!wrapper) return;
+  var slides = wrapper.querySelectorAll('.carousel-banner');
+  var dots = wrapper.querySelectorAll('.carousel-banner__dot');
+  var current = 0;
+  var autoplay = wrapper.dataset.autoplay === 'true';
+  var speed = parseInt(wrapper.dataset.speed) || 5000;
+  var timer;
+
+  function goTo(idx) {
+    slides[current].style.display = 'none';
+    if (dots[current]) dots[current].classList.remove('active');
+    current = (idx + slides.length) % slides.length;
+    slides[current].style.display = '';
+    if (dots[current]) dots[current].classList.add('active');
+  }
+
+  slides.forEach(function(s, i) { if (i !== 0) s.style.display = 'none'; });
+
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() { goTo(parseInt(dot.dataset.index)); resetTimer(); });
+  });
+
+  var prev = wrapper.querySelector('.carousel-banner__arrow--prev');
+  var next = wrapper.querySelector('.carousel-banner__arrow--next');
+  if (prev) prev.addEventListener('click', function() { goTo(current - 1); resetTimer(); });
+  if (next) next.addEventListener('click', function() { goTo(current + 1); resetTimer(); });
+
+  function resetTimer() { clearInterval(timer); if (autoplay) timer = setInterval(function() { goTo(current + 1); }, speed); }
+  resetTimer();
+})();
+</script>

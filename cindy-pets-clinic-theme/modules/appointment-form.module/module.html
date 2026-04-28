@@ -1,0 +1,66 @@
+<section class="appointment-form layout--{{ module.style_fields.layout }}"
+  style="background-color: {{ module.style_fields.background_color.color }};">
+  <div class="appointment-form__inner">
+
+    <div class="appointment-form__main">
+      <div class="appointment-form__header">
+        {% if module.section_title %}<h2 class="appointment-form__title">{{ module.section_title }}</h2>{% endif %}
+        {% if module.section_subtitle %}<p class="appointment-form__subtitle">{{ module.section_subtitle }}</p>{% endif %}
+      </div>
+
+      {% if module.portal_id and module.hubspot_form_id %}
+      <div class="appointment-form__embed">
+        <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+        <script>
+          hbspt.forms.create({
+            region: "na1",
+            portalId: "{{ module.portal_id }}",
+            formId: "{{ module.hubspot_form_id }}"
+          });
+        </script>
+      </div>
+      {% else %}
+      <div class="appointment-form__placeholder">
+        <p>⚠️ Please enter your Portal ID and Form ID in the module settings.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if module.show_clinic_info and module.style_fields.layout == 'with_sidebar' %}
+    <aside class="appointment-form__sidebar">
+      <div class="clinic-info-card">
+        <h3 class="clinic-info-card__title">Clinic Information</h3>
+        <ul class="clinic-info-card__list">
+          {% if module.clinic_phone %}
+          <li class="clinic-info-card__item">
+            <span class="clinic-info-card__icon">📞</span>
+            <span>{{ module.clinic_phone }}</span>
+          </li>
+          {% endif %}
+          {% if module.clinic_hours %}
+          <li class="clinic-info-card__item">
+            <span class="clinic-info-card__icon">🕐</span>
+            <span>{{ module.clinic_hours }}</span>
+          </li>
+          {% endif %}
+          {% if module.clinic_address %}
+          <li class="clinic-info-card__item">
+            <span class="clinic-info-card__icon">📍</span>
+            <span>{{ module.clinic_address }}</span>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      {% if module.show_emergency %}
+      <div class="emergency-card">
+        <h4 class="emergency-card__title">🚨 24/7 Emergency Care</h4>
+        <p class="emergency-card__text">For life-threatening emergencies, call us immediately:</p>
+        <a href="tel:{{ module.emergency_phone }}" class="emergency-card__phone">{{ module.emergency_phone }}</a>
+      </div>
+      {% endif %}
+    </aside>
+    {% endif %}
+
+  </div>
+</section>

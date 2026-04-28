@@ -1,0 +1,98 @@
+[
+  {
+    "id": "section_title",
+    "name": "section_title",
+    "label": "Section Title",
+    "type": "text",
+    "default": "Book an Appointment"
+  },
+  {
+    "id": "section_subtitle",
+    "name": "section_subtitle",
+    "label": "Section Subtitle",
+    "type": "text",
+    "default": "Schedule a visit for your pet today"
+  },
+  {
+    "id": "portal_id",
+    "name": "portal_id",
+    "label": "HubSpot Portal ID",
+    "type": "text",
+    "default": "51203041",
+    "required": true
+  },
+  {
+    "id": "hubspot_form_id",
+    "name": "hubspot_form_id",
+    "label": "HubSpot Form ID",
+    "type": "text",
+    "default": "1fefe823-8c32-4702-a9e5-ae07f332e495",
+    "required": true
+  },
+  {
+    "id": "show_clinic_info",
+    "name": "show_clinic_info",
+    "label": "Show Clinic Info Panel",
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "clinic_phone",
+    "name": "clinic_phone",
+    "label": "Clinic Phone",
+    "type": "text",
+    "default": "(555) 123-4567"
+  },
+  {
+    "id": "clinic_hours",
+    "name": "clinic_hours",
+    "label": "Clinic Hours",
+    "type": "text",
+    "default": "Mon–Sat: 8AM–7PM | Sun: 9AM–5PM"
+  },
+  {
+    "id": "clinic_address",
+    "name": "clinic_address",
+    "label": "Clinic Address",
+    "type": "text",
+    "default": "123 Pet Care Lane, Suite 100"
+  },
+  {
+    "id": "show_emergency",
+    "name": "show_emergency",
+    "label": "Show Emergency Card",
+    "type": "boolean",
+    "default": true
+  },
+  {
+    "id": "emergency_phone",
+    "name": "emergency_phone",
+    "label": "Emergency Phone",
+    "type": "text",
+    "default": "(555) 911-PETS"
+  },
+  {
+    "type": "group",
+    "id": "style_fields",
+    "name": "style_fields",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "id": "layout",
+        "name": "layout",
+        "label": "Layout",
+        "type": "choice",
+        "choices": [["form_only","Form Only"],["with_sidebar","Form + Sidebar"]],
+        "default": "with_sidebar"
+      },
+      {
+        "id": "background_color",
+        "name": "background_color",
+        "label": "Background Color",
+        "type": "color",
+        "default": { "color": "#f8f9fa" }
+      }
+    ]
+  }
+]
